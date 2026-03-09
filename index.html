@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entendiendo la Correlacion</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-container">
+    <header class="header-section">
+      <h1>Entendiendo la Correlacion</h1>
+      <p>
+        Creado por Elena Llaudet, coautora de
+        <a href="https://bit.ly/dss_textbook" target="_blank" rel="noopener noreferrer">Data Analysis for Social Science</a>
+        y adaptado por Guillermo Solovey.
+      </p>
+    </header>
+
+    <section class="content-section">
+      <div class="info-box">
+        El coeficiente de correlacion captura la direccion y la fuerza de la asociacion lineal entre dos variables con un numero entre -1 y 1.
+        El signo marca la direccion y el valor absoluto marca la fuerza.
+      </div>
+
+      <p class="intro-text">
+        Exploramos cómo cambian el signo y la magnitud de la correlacion cuando modificamos direccion y fuerza de la asociacion lineal.
+      </p>
+
+      <ol class="step-list">
+        <li>
+          Arrancamos con una asociacion lineal perfecta: todos los puntos caen sobre una linea y la correlacion es 1 o -1.
+        </li>
+        <li>
+          Cambiá la dirección para ver como la pendiente de la linea de mejor ajuste pasa de positiva a negativa y tambien cambia el signo de la correlacion.
+        </li>
+        <li>
+          Cambiá la fuerza para ver como los puntos se alejan o se acercan a la linea, reduciendo o aumentando el valor absoluto de la correlacion.
+        </li>
+        <li>
+          Pensá dos variables que esten correlacionadas positivamente y dos que esten correlacionadas negativamente.
+        </li>
+      </ol>
+
+      <section class="layout-row">
+        <aside class="controls-panel">
+          <label for="sign-select">Direccion de la asociacion lineal:</label>
+          <p>Elegi si las variables se mueven en el mismo sentido o en sentido opuesto.</p>
+          <select id="sign-select">
+            <option value="positive">Asociacion lineal positiva</option>
+            <option value="negative">Asociacion lineal negativa</option>
+          </select>
+
+          <label for="strength-select">Fuerza de la asociacion lineal:</label>
+          <p>Elegi que tan cerca quedan los puntos de la linea de mejor ajuste.</p>
+          <select id="strength-select">
+            <option value="perfect">Asociacion lineal perfecta</option>
+            <option value="strong">Asociacion lineal fuerte</option>
+            <option value="weak_moderate">Asociacion lineal debil a moderada</option>
+            <option value="none">Sin asociacion lineal (aprox.)</option>
+          </select>
+
+          <label class="check-row">
+            <input type="checkbox" id="show-line">
+            Mostrar linea de mejor ajuste
+          </label>
+
+          <button id="regenerate-btn" type="button">Generar nueva nube</button>
+        </aside>
+
+        <section class="chart-panel">
+          <div class="chart-title">Diagrama de dispersion</div>
+          <div class="chart-subtitle" id="corr-value">Correlacion = 1.00</div>
+          <div class="canvas-wrap">
+            <canvas id="scatter-chart"></canvas>
+          </div>
+        </section>
+      </section>
+
+      <footer class="notes-section">
+        <strong>Nota:</strong> cada punto representa una observacion. La linea de mejor ajuste resume la nube de puntos.
+      </footer>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
